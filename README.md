@@ -56,13 +56,13 @@ What you get:
 The Bilibili media scraper is asynchronous-only. A video download takes longer than a normal HTTP request should stay open, so you create a job and the result is delivered separately.
 
 1. **Get an API key.** In the [Oxylabs dashboard](https://dashboard.oxylabs.io/en/registration?utm_source=github&utm_medium=referral&utm_content=bilibili-media-scraper&groupid=877), create a Web API instance and generate an API key on it. Every request is authenticated with that key as a Bearer token.
-2. **Prepare a storage bucket.** The `storage` parameter is required, because the video file is delivered to your bucket rather than in the response. See [cloud storage setup](https://developers.oxylabs.io/products/web-api/scrape/delivery-modes#cloud-storage-upload-storage?utm_source=github&utm_medium=referral&utm_content=bilibili-media-scraper&groupid=877) for the access each provider needs.
+2. **Prepare a storage bucket.** The `storage` parameter is required, because the video file is delivered to your bucket rather than in the response. See [cloud storage setup](https://developers.oxylabs.io/products/web-api/scrape/delivery-modes?utm_source=github&utm_medium=referral&utm_content=bilibili-media-scraper&groupid=877#cloud-storage-upload-storage) for the access each provider needs.
 3. **Submit the job.** Send a `POST` request to `/v1/async/scrape/media` with the video URL and storage details. The API replies with `202 Accepted` and a job ID in `metadata.request_id`.
 4. **Wait for the job to finish.** Either poll `GET /v1/async/scrape/{request_id}` until `state` is no longer `pending`, or pass a `callback_url` and let the API notify your webhook.
 5. **Collect the file.** Once the job is done, the video is in the bucket and folder you specified.
 
 > [!TIP]
-> New to Web API? Create an instance in the [Oxylabs dashboard](https://dashboard.oxylabs.io?utm_source=github&utm_medium=referral&utm_content=bilibili-media-scraper&groupid=877), claim $5 welcome credit, and start for free.
+> New to Web API? Create an instance in the [Oxylabs dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=bilibili-media-scraper&groupid=877), claim $5 welcome credit, and start for free.
 
 ## Code example
 
@@ -275,7 +275,7 @@ When a video can't be downloaded, the job reports a media-specific code:
 | `11303` | `MEDIA_GEO_RESTRICTED` | Video is not available in the job's region. |
 | `11304` | `MEDIA_UNSUPPORTED` | Not a downloadable video: a photo, slideshow, livestream, or post with no video formats, or a video too long or too large to download. |
 
-The full list is in [Errors & Status Codes](https://developers.oxylabs.io/api-reference/errors-and-status-codes#media-specific-errors?utm_source=github&utm_medium=referral&utm_content=bilibili-media-scraper&groupid=877).
+The full list is in [Errors & Status Codes](https://developers.oxylabs.io/api-reference/errors-and-status-codes?utm_source=github&utm_medium=referral&utm_content=bilibili-media-scraper&groupid=877#media-specific-errors).
 
 ## How the scraper for Bilibili media differs from other media scrapers
 
@@ -329,7 +329,7 @@ Oxylabs Web API Bilibili media scraper downloads Bilibili video files by URL and
 
 ### Why is `storage` required?
 
-Video data extraction is more bandwidth-intense by nature, so video files are delivered to a storage bucket instead of the API response. Supported types are `s3`, `s3_gzip`, `s3_compatible`, `gcs`, and `tos`. Setup steps for each provider are in the [Delivery Modes](https://developers.oxylabs.io/products/web-api/scrape/delivery-modes#cloud-storage-upload-storage?utm_source=github&utm_medium=referral&utm_content=bilibili-media-scraper&groupid=877) documentation.
+Video data extraction is more bandwidth-intense by nature, so video files are delivered to a storage bucket instead of the API response. Supported types are `s3`, `s3_gzip`, `s3_compatible`, `gcs`, and `tos`. Setup steps for each provider are in the [Delivery Modes](https://developers.oxylabs.io/products/web-api/scrape/delivery-modes?utm_source=github&utm_medium=referral&utm_content=bilibili-media-scraper&groupid=877#cloud-storage-upload-storage) documentation.
 
 ### What video quality will I get?
 
@@ -364,4 +364,4 @@ The best Bilibili video downloader option often depends on your workload and pro
 
 ## Contact us
 
-If you have questions or need support, reach out at <support@oxylabs.io>, or use the live chat in the [Oxylabs dashboard](https://dashboard.oxylabs.io?utm_source=github&utm_medium=referral&utm_content=bilibili-media-scraper&groupid=877). When you report a problem, include the `metadata.request_id` from the response.
+If you have questions or need support, reach out at <support@oxylabs.io>, or use the live chat in the [Oxylabs dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=bilibili-media-scraper&groupid=877). When you report a problem, include the `metadata.request_id` from the response.
